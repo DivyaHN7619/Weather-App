@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="menu-item active">
+        <span>🌬️</span>
+        <p>Weather</p>
+      </div>
+      <div class="menu-item">
+        <span>📍</span>
+        <p>Cities</p>
+      </div>
+      <div class="menu-item">
+        <span>🗺️</span>
+        <p>Map</p>
+      </div>
+      <div class="menu-item">
+        <span>⚙️</span>
+        <p>Settings</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Weather -->
+      <div class="search-bar" id="searchBar">
+        <input type="text" id="cityInput" placeholder="Search for cities" />
+        <button onclick="getWeather()">🔍</button>
+      </div>
+
+
+      <div class="weather-summary">
+        <div class="current-weather">
+          <h2 id="cityName">City</h2>
+          <p id="rainChance">Chance of rain: 0%</p>
+          <h1 id="temperature">--°</h1>
+          <img id="weatherIcon" src="" alt="Weather Icon" />
+        </div>
+
+        <div class="hourly-forecast">
+          <h3>Today's Forecast</h3>
+          <div class="hourly-list" id="hourlyForecast">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <div class="air-conditions">
+          <h3>Air Conditions</h3>
+          <div class="conditions-list">
+            <div><p>Real Feel</p><h4 id="realFeel">--°</h4></div>
+            <div><p>Wind</p><h4 id="wind">-- km/h</h4></div>
+            <div><p>Chance of rain</p><h4 id="rain">--%</h4></div>
+            <div><p>UV Index</p><h4 id="uvIndex">--</h4></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="weekly-forecast">
+        <h3>7-Day Forecast</h3>
+        <div class="week-list" id="weeklyForecast">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Cities tab -->
+      <div class="cities-panel" id="citiesTab" style="display: none;">
+        <h3>Nearby Cities</h3>
+        <div id="citiesList" class="cities-list">
+            <!-- Mini weather cards will be injected here -->
+        </div>
+      </div>
+
+      <!-- Map tab -->
+      <div class="map-container" id="mapTab" style="display: none;">
+        <h3>🌎 City Weather Map</h3>
+        <div id="map" style="height: 500px; border-radius: 12px; overflow: hidden;"></div>
+      </div>
+      <div class="settings-panel" id="settingsTab" style="display: none;">
+        <div class="settings-box">
+            <h3>⚙️ Settings</h3>
+            <button id="themeToggle">🌙 Toggle Dark Mode</button>
+            <button id="unitToggle">🌡️ Switch to °F</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Load Google Maps -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCguol9y5YQ2z0b-MTBsfYpimEcIicd4pY&callback=initMap">
+  </script>
+</body>
+</html>

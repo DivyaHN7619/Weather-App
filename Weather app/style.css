@@ -1,0 +1,371 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #f0f9ff;
+  color: #1e1e2f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar {
+  width: 80px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 30px;
+  border-right: 2px solid #eee;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.menu-item span {
+  font-size: 22px;
+}
+
+.menu-item.active,
+.menu-item:hover {
+  color: #1e90ff;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #f9fbfd;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 2px solid #d0e2ff;
+  background-color: #ffffff;
+  color: #333;
+  outline: none;
+}
+
+.search-bar button {
+  background-color: #1e90ff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.search-bar button:hover {
+  background-color: #0077cc;
+}
+
+.weather-summary {
+  background-color: #e8f1ff;
+  padding: 30px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  box-shadow: 0 6px 12px rgba(30, 144, 255, 0.15);
+}
+
+.current-weather {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.current-weather h2 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.current-weather p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.current-weather h1 {
+  font-size: 64px;
+  margin: 10px 0;
+}
+
+.current-weather img {
+  width: 70px;
+  height: 70px;
+  margin-top: 10px;
+}
+
+.hourly-forecast,
+.air-conditions {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(173, 216, 230, 0.15);
+}
+
+.hourly-forecast h3,
+.air-conditions h3,
+.weekly-forecast h3 {
+  margin-bottom: 10px;
+  color: #1e90ff;
+}
+
+.hourly-list,
+.week-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-top: 10px;
+}
+
+.hourly-list div,
+.week-list div {
+  background-color: #dff0ff;
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 90px;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(173, 216, 230, 0.2);
+}
+
+.hourly-list div:hover,
+.week-list div:hover {
+  background-color: #bae0ff;
+}
+
+.conditions-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.conditions-list div {
+  background-color: #e6f7ff;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(173, 216, 230, 0.15);
+}
+
+.conditions-list div p {
+  font-size: 14px;
+  color: #555;
+}
+
+.conditions-list div h4 {
+  font-size: 20px;
+  color: #0077cc;
+}
+
+.weekly-forecast {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(173, 216, 230, 0.15);
+}
+
+.week-list::-webkit-scrollbar {
+  height: 6px;
+}
+.week-list::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+#weatherIcon {
+  display: none;
+}
+
+.cities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.city-card {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+  width: 120px;
+}
+
+.city-card:hover {
+  transform: scale(1.05);
+}
+
+.city-card img {
+  width: 40px;
+  height: 40px;
+  margin-top: 8px;
+}
+
+#map {
+  width: 100%;
+  height: 500px;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+body.dark {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+body.dark .app-container {
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+body.dark .sidebar {
+  background-color: #1e1e2f;
+  border-right: 2px solid #333;
+}
+
+body.dark .menu-item {
+  color: #aaa;
+}
+
+body.dark .menu-item.active,
+body.dark .menu-item:hover {
+  color: #90caf9;
+}
+
+body.dark .main-content {
+  background-color: #1a1a2e;
+}
+
+body.dark .search-bar input {
+  background-color: #333;
+  color: #fff;
+  border-color: #444;
+}
+
+body.dark .search-bar button {
+  background-color: #4facfe;
+  color: #fff;
+}
+
+body.dark .weather-summary {
+  background-color: #222;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .current-weather img {
+  filter: brightness(1.1);
+}
+
+body.dark .hourly-forecast,
+body.dark .air-conditions,
+body.dark .weekly-forecast {
+  background-color: #2a2a3d;
+}
+
+body.dark .conditions-list div,
+body.dark .hourly-list div,
+body.dark .week-list div {
+  background-color: #333;
+  color: #fff;
+}
+
+body.dark .hourly-list div:hover,
+body.dark .week-list div:hover {
+  background-color: #444;
+}
+
+body.dark .map-container {
+  background-color: #222;
+}
+
+body.dark .city-card {
+  background-color: #333;
+  color: #fff;
+}
+
+.settings-panel {
+  background-color: #e8f1ff;
+  padding: 30px;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 6px 12px rgba(30, 144, 255, 0.15);
+}
+
+.settings-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  text-align: center;
+}
+
+.settings-box h3 {
+  font-size: 24px;
+  color: #1e90ff;
+}
+
+.settings-box button {
+  background-color: #1e90ff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.settings-box button:hover {
+  background-color: #007acc;
+}
+
+body.dark .settings-panel {
+  background-color: #2a2a3d;
+}
+
+body.dark .settings-box h3 {
+  color: #90cdf4;
+}
+
+body.dark .settings-box button {
+  background-color: #4a90e2;
+}
